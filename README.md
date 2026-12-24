@@ -28,7 +28,7 @@ Bereiche zwischen `<!-- build:… -->` und `<!-- /build:… -->` nicht von Hand
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite: Hintergrundvideo mit Logo, darunter alle Filme als grosse Titel, der aktive Film läuft dahinter |
+| `index.html` | Startseite: Hintergrundvideo mit Logo, «Play the work» scrollt zu allen Filmen direkt darunter |
 | `referenzen.html` | WORK: Mosaik mit allen Filmen (Anordnung rechnet der Build selbst, Vorschau beim Überfahren), Filme öffnen sich im Pop-up |
 | `eventvideo-luzern.html` | Leistungsseite Eventvideos & Aftermovies – Orofani läuft dort als Hauptfilm (`feature` in `PAGES`) |
 | `ueber-mich.html` | leitet auf die Startseite weiter (About gibt es nicht mehr) |

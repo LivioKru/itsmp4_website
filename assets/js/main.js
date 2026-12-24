@@ -26,6 +26,8 @@
     });
   });
 
+  document.querySelector("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
   /* ---------- Adressen ohne «.html» ---------- */
   // Alte Adressen (z.B. /referenzen.html) funktionieren weiter, in der Adresszeile steht aber die kurze Form
   if (location.protocol !== "file:" && /\.html$/.test(location.pathname)) {
@@ -95,7 +97,7 @@
   window.observeReveal = (root = document) => root.querySelectorAll(".reveal").forEach((el) => io.observe(el));
   observeReveal();
 
-  /* ---------- Filme: Vorschau, Startseiten-Index, Filter, Pop-up ---------- */
+  /* ---------- Filme: Vorschau, Filter, Pop-up ---------- */
   const lite = reduceMotion || (navigator.connection && navigator.connection.saveData);
   const touch = matchMedia("(hover: none)").matches;
   const startPreview = (v) => {
@@ -103,39 +105,7 @@
     return v.play();
   };
 
-  // Startseite: Der Titel in der Bildmitte bestimmt, welcher Film dahinter läuft
-  const index = document.querySelector("[data-index]");
-  let wakeIndex = () => {};
-  if (index) {
-    const shots = [...index.querySelectorAll(".ri-shot")];
-    const items = [...index.querySelectorAll(".ri-item")];
-    const poster = (i) => {
-      const v = shots[i] && shots[i].firstElementChild;
-      if (v && !v.poster) v.poster = v.dataset.poster;
-    };
-    let active = -1;
-    const show = (i) => {
-      if (i === active) return;
-      active = i;
-      [i, i + 1].forEach(poster);
-      shots.forEach((s, n) => {
-        s.classList.toggle("on", n === i);
-        items[n].classList.toggle("on", n === i);
-        if (n !== i) s.firstElementChild.pause();
-      });
-      if (i >= 0 && !lite) startPreview(shots[i].firstElementChild).catch(() => {});
-    };
-    const mid = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.isIntersecting && show(items.indexOf(en.target))),
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
-    items.forEach((li) => mid.observe(li));
-    // Ausserhalb des Bereichs läuft kein Video weiter
-    new IntersectionObserver(([en]) => { if (!en.isIntersecting) show(-1); }).observe(index);
-    wakeIndex = () => { const i = active; active = -1; show(i); };
-  }
-
-  // Work: Vorschau beim Überfahren, auf dem Handy sobald der Film im Bild ist
+  // Vorschau beim Überfahren, auf dem Handy sobald der Film im Bild ist
   const grid = document.querySelector("[data-grid]");
   if (grid && !lite) {
     const on = (li) => startPreview(li.querySelector("video")).then(() => li.classList.add("is-playing")).catch(() => {});
@@ -179,18 +149,17 @@
     );
     const dlg = document.querySelector("dialog.film");
     const video = dlg.querySelector("video");
-    const onWork = document.body.dataset.page === "work"; // nur dort steht der Film in der Adresse
     const open = (a) => {
       const li = a.closest("li");
       dlg.querySelector(".film-title").innerHTML = li.querySelector(".wi-title").innerHTML;
       dlg.querySelector("[data-film-meta]").textContent = a.dataset.meta;
       dlg.dataset.format = li.dataset.format;
-      document.querySelectorAll("[data-index] video, [data-grid] video").forEach((v) => v.pause());
+      document.querySelectorAll("[data-grid] video").forEach((v) => v.pause());
       video.poster = a.dataset.poster;
       video.src = a.dataset.film;
       dlg.showModal();
       document.documentElement.classList.add("film-open");
-      if (onWork) history.replaceState(null, "", a.hash);
+      history.replaceState(null, "", a.hash);
       // Ohne vorherigen Klick (z.B. Direktlink) blockieren Browser den Ton, dann stumm starten
       video.muted = false;
       video.play().catch(() => {
@@ -203,8 +172,7 @@
       video.removeAttribute("src");
       video.load(); // Download abbrechen
       document.documentElement.classList.remove("film-open");
-      if (onWork) history.replaceState(null, "", location.pathname);
-      wakeIndex();
+      history.replaceState(null, "", location.pathname);
     });
     dlg.querySelector("[data-film-close]").addEventListener("click", () => dlg.close());
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // Klick neben den Film
@@ -216,7 +184,7 @@
     });
     // Direktlink: /referenzen#orofanie
     const openFromHash = () => {
-      const a = onWork && location.hash && list.querySelector(`a[href="#${CSS.escape(location.hash.slice(1))}"]`);
+      const a = location.hash && list.querySelector(`a[href="#${CSS.escape(location.hash.slice(1))}"]`);
       if (a && !dlg.open) open(a);
     };
     openFromHash();

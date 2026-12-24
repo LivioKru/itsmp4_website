@@ -41,6 +41,7 @@
 <body class="home" data-page="home">
   <!-- build:header -->
   <header class="site-header">
+    <p class="nav-tag">Videograf<span> · Luzern</span></p>
     <a class="brand" href="./" aria-label="itsmp4, zur Startseite">
       <img src="assets/img/itsmp4-logo.png" alt="itsmp4" width="1326" height="228">
     </a>
@@ -56,95 +57,174 @@
         <source src="assets/video/startseite-reel.mp4" type="video/mp4">
       </video>
       <div class="hero-shade" aria-hidden="true"></div>
-      <h1 class="hero-logo"><img src="assets/img/itsmp4-logo.png" alt="itsmp4" width="1326" height="228"><span class="sr-only">, Videograf aus Luzern für Events und Musik</span></h1>
+
+      <div class="hero-center">
+        <h1 class="hero-logo"><img src="assets/img/itsmp4-logo.png" alt="itsmp4" width="1326" height="228"><span class="sr-only">, Videograf aus Luzern für Events und Musik</span></h1>
+        <a class="play-link" href="#work">
+          <span class="pl-text"><span data-text="Play the work">Play the work</span></span>
+          <span class="pl-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero-bottom">
+        <p><strong>Videograf</strong><br>Luzern, Schweiz</p>
+        <p class="right">Music / Events<br>Visual Stories</p>
+      </div>
     </section>
 
-    <!-- Grosse Titel, der aktive Film läuft dahinter (erzeugt aus projects.js) -->
-    <section class="reel-index" data-index aria-label="Filme">
-      <div class="ri-stage" aria-hidden="true">
-      <!-- build:shots -->
-        <div class="ri-shot" data-format="16:9"><video muted loop playsinline preload="none" data-src="assets/video/preview/human-motion-collective.mp4" data-poster="assets/img/human-motion-collective.jpg"></video></div>
-        <div class="ri-shot" data-format="9:16"><video muted loop playsinline preload="none" data-src="assets/video/preview/stadtrausch.mp4" data-poster="assets/img/stadtrausch.jpg"></video></div>
-        <div class="ri-shot" data-format="9:16"><video muted loop playsinline preload="none" data-src="assets/video/preview/timeless-tunes-frizzli.mp4" data-poster="assets/img/timeless-tunes-frizzli.jpg"></video></div>
-        <div class="ri-shot" data-format="16:9"><video muted loop playsinline preload="none" data-src="assets/video/preview/orofanie.mp4" data-poster="assets/img/orofanie.jpg"></video></div>
-        <div class="ri-shot" data-format="9:16"><video muted loop playsinline preload="none" data-src="assets/video/preview/timeless-tunes.mp4" data-poster="assets/img/timeless-tunes.jpg"></video></div>
-        <div class="ri-shot" data-format="16:9"><video muted loop playsinline preload="none" data-src="assets/video/preview/mar-de-pins.mp4" data-poster="assets/img/mar-de-pins.jpg"></video></div>
-        <div class="ri-shot" data-format="16:9"><video muted loop playsinline preload="none" data-src="assets/video/preview/arcteryx.mp4" data-poster="assets/img/arcteryx.jpg"></video></div>
-        <div class="ri-shot" data-format="16:9"><video muted loop playsinline preload="none" data-src="assets/video/preview/maison82-collective.mp4" data-poster="assets/img/maison82-collective.jpg"></video></div>
-<!-- /build:shots -->
-      </div>
-      <ol class="ri-list" data-films>
-      <!-- build:index -->
-        <li class="ri-item" data-format="16:9">
-          <a class="ri-link" href="referenzen#human-motion-collective" data-film="assets/video/human-motion-collective.mp4" data-poster="assets/img/human-motion-collective.jpg" data-meta="Event · November 2026">
-            <span class="ri-title">Human Motion Collective</span>
-            <span class="ri-meta">Event, November 2026</span>
+    <section class="page boxed home-work" id="work" aria-labelledby="work-title">
+      <h2 class="title" id="work-title">Selected Work</h2>
+      <ol class="work-grid" data-grid data-films aria-label="Filme">
+      <!-- build:grid -->
+        <li class="work-item" id="human-motion-collective" data-format="16:9" data-cat="Event">
+          <a class="wi-open" href="#human-motion-collective" data-film="assets/video/human-motion-collective.mp4" data-poster="assets/img/human-motion-collective.jpg" data-title="Human Motion Collective" data-meta="Event · November 2026">
+            <span class="wi-media">
+              <img src="assets/img/human-motion-collective.jpg" alt="Human Motion Collective, Eventfilm von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/human-motion-collective.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden><a class="wi-ext" href="https://www.instagram.com/humanmotioncollective/" target="_blank" rel="noopener">Human Motion Collective</a></span>
+          <span class="wi-text">
+            <span class="wi-title"><a class="wi-ext" href="https://www.instagram.com/humanmotioncollective/" target="_blank" rel="noopener">Human Motion Collective</a></span>
+            <span class="wi-meta">Event · November 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="9:16">
-          <a class="ri-link" href="referenzen#stadtrausch" data-film="assets/video/stadtrausch.mp4" data-poster="assets/img/stadtrausch.jpg" data-meta="Event · November 2026">
-            <span class="ri-title">Stadtrausch</span>
-            <span class="ri-meta">Event, November 2026</span>
+        <li class="work-item" id="stadtrausch" data-format="9:16" data-cat="Event">
+          <a class="wi-open" href="#stadtrausch" data-film="assets/video/stadtrausch.mp4" data-poster="assets/img/stadtrausch.jpg" data-title="Stadtrausch" data-meta="Event · November 2026">
+            <span class="wi-media">
+              <img src="assets/img/stadtrausch.jpg" alt="Stadtrausch, Eventfilm von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/stadtrausch.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden>Stadtrausch</span>
+          <span class="wi-text">
+            <span class="wi-title">Stadtrausch</span>
+            <span class="wi-meta">Event · November 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="9:16">
-          <a class="ri-link" href="referenzen#timeless-tunes-frizzli" data-film="assets/video/timeless-tunes-frizzli.mp4" data-poster="assets/img/timeless-tunes-frizzli.jpg" data-meta="Event · Oktober 2026">
-            <span class="ri-title">Timeless Tunes × Frizzli</span>
-            <span class="ri-meta">Event, Oktober 2026</span>
+        <li class="work-item" id="timeless-tunes-frizzli" data-format="9:16" data-cat="Event">
+          <a class="wi-open" href="#timeless-tunes-frizzli" data-film="assets/video/timeless-tunes-frizzli.mp4" data-poster="assets/img/timeless-tunes-frizzli.jpg" data-title="Timeless Tunes × Frizzli" data-meta="Event · Oktober 2026">
+            <span class="wi-media">
+              <img src="assets/img/timeless-tunes-frizzli.jpg" alt="Timeless Tunes × Frizzli, Eventfilm von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/timeless-tunes-frizzli.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden><a class="wi-ext" href="https://www.instagram.com/timelesstunes.ch/" target="_blank" rel="noopener">Timeless Tunes</a> × <a class="wi-ext" href="https://frizzli.ch/" target="_blank" rel="noopener">Frizzli</a></span>
+          <span class="wi-text">
+            <span class="wi-title"><a class="wi-ext" href="https://www.instagram.com/timelesstunes.ch/" target="_blank" rel="noopener">Timeless Tunes</a> × <a class="wi-ext" href="https://frizzli.ch/" target="_blank" rel="noopener">Frizzli</a></span>
+            <span class="wi-meta">Event · Oktober 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="16:9">
-          <a class="ri-link" href="referenzen#orofanie" data-film="assets/video/orofanie.mp4" data-poster="assets/img/orofanie.jpg" data-meta="Event · August 2026">
-            <span class="ri-title">Orofani</span>
-            <span class="ri-meta">Event, August 2026</span>
+        <li class="work-item" id="orofanie" data-format="16:9" data-cat="Event">
+          <a class="wi-open" href="#orofanie" data-film="assets/video/orofanie.mp4" data-poster="assets/img/orofanie.jpg" data-title="Orofani" data-meta="Event · August 2026">
+            <span class="wi-media">
+              <img src="assets/img/orofanie.jpg" alt="Orofani, Eventfilm von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/orofanie.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden><a class="wi-ext" href="https://www.instagram.com/orofaniofficial/" target="_blank" rel="noopener">Orofani</a></span>
+          <span class="wi-text">
+            <span class="wi-title"><a class="wi-ext" href="https://www.instagram.com/orofaniofficial/" target="_blank" rel="noopener">Orofani</a></span>
+            <span class="wi-meta">Event · August 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="9:16">
-          <a class="ri-link" href="referenzen#timeless-tunes" data-film="assets/video/timeless-tunes.mp4" data-poster="assets/img/timeless-tunes.jpg" data-meta="Event · September 2026">
-            <span class="ri-title">Timeless Tunes</span>
-            <span class="ri-meta">Event, September 2026</span>
+        <li class="work-item" id="timeless-tunes" data-format="9:16" data-cat="Event">
+          <a class="wi-open" href="#timeless-tunes" data-film="assets/video/timeless-tunes.mp4" data-poster="assets/img/timeless-tunes.jpg" data-title="Timeless Tunes" data-meta="Event · September 2026">
+            <span class="wi-media">
+              <img src="assets/img/timeless-tunes.jpg" alt="Timeless Tunes, Eventfilm von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/timeless-tunes.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden><a class="wi-ext" href="https://www.instagram.com/timelesstunes.ch/" target="_blank" rel="noopener">Timeless Tunes</a></span>
+          <span class="wi-text">
+            <span class="wi-title"><a class="wi-ext" href="https://www.instagram.com/timelesstunes.ch/" target="_blank" rel="noopener">Timeless Tunes</a></span>
+            <span class="wi-meta">Event · September 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="16:9">
-          <a class="ri-link" href="referenzen#mar-de-pins" data-film="assets/video/mar-de-pins.mp4" data-poster="assets/img/mar-de-pins.jpg" data-meta="Eigenes Projekt · Oktober 2026">
-            <span class="ri-title">Mar de Pins</span>
-            <span class="ri-meta">Eigenes Projekt, Oktober 2026</span>
+        <li class="work-item" id="mar-de-pins" data-format="16:9" data-cat="Eigenes Projekt">
+          <a class="wi-open" href="#mar-de-pins" data-film="assets/video/mar-de-pins.mp4" data-poster="assets/img/mar-de-pins.jpg" data-title="Mar de Pins" data-meta="Eigenes Projekt · Oktober 2026">
+            <span class="wi-media">
+              <img src="assets/img/mar-de-pins.jpg" alt="Mar de Pins, Film von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/mar-de-pins.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden>Mar de Pins</span>
+          <span class="wi-text">
+            <span class="wi-title">Mar de Pins</span>
+            <span class="wi-meta">Eigenes Projekt · Oktober 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="16:9">
-          <a class="ri-link" href="referenzen#arcteryx" data-film="assets/video/arcteryx.mp4" data-poster="assets/img/arcteryx.jpg" data-meta="Eigenes Projekt · April 2026">
-            <span class="ri-title">Arc'teryx Spec Ad</span>
-            <span class="ri-meta">Eigenes Projekt, April 2026</span>
+        <li class="work-item" id="arcteryx" data-format="16:9" data-cat="Eigenes Projekt">
+          <a class="wi-open" href="#arcteryx" data-film="assets/video/arcteryx.mp4" data-poster="assets/img/arcteryx.jpg" data-title="Arc'teryx Spec Ad" data-meta="Eigenes Projekt · April 2026">
+            <span class="wi-media">
+              <img src="assets/img/arcteryx.jpg" alt="Arc'teryx Spec Ad, Film von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/arcteryx.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden>Arc'teryx Spec Ad</span>
+          <span class="wi-text">
+            <span class="wi-title">Arc'teryx Spec Ad</span>
+            <span class="wi-meta">Eigenes Projekt · April 2026</span>
+          </span>
         </li>
-        <li class="ri-item" data-format="16:9">
-          <a class="ri-link" href="referenzen#maison82-collective" data-film="assets/video/maison82-collective.mp4" data-poster="assets/img/maison82-collective.jpg" data-meta="Musik · Juli 2026">
-            <span class="ri-title">Castor</span>
-            <span class="ri-meta">Musik, Juli 2026</span>
+        <li class="work-item" id="maison82-collective" data-format="16:9" data-cat="Musik">
+          <a class="wi-open" href="#maison82-collective" data-film="assets/video/maison82-collective.mp4" data-poster="assets/img/maison82-collective.jpg" data-title="Castor" data-meta="Musik · Juli 2026">
+            <span class="wi-media">
+              <img src="assets/img/maison82-collective.jpg" alt="Castor, Film von itsmp4" loading="lazy">
+              <video muted loop playsinline preload="none" data-src="assets/video/preview/maison82-collective.mp4" aria-hidden="true"></video>
+              <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
+            </span>
           </a>
-          <span class="wi-title" hidden><a class="wi-ext" href="https://www.instagram.com/castor.b2b/" target="_blank" rel="noopener">Castor</a></span>
+          <span class="wi-text">
+            <span class="wi-title"><a class="wi-ext" href="https://www.instagram.com/castor.b2b/" target="_blank" rel="noopener">Castor</a></span>
+            <span class="wi-meta">Musik · Juli 2026</span>
+          </span>
         </li>
-<!-- /build:index -->
+<!-- /build:grid -->
       </ol>
     </section>
   </main>
 
   <!-- build:footer -->
   <footer class="site-foot">
-    <a class="foot-mail" href="mailto:hello@itsmp4.ch">hello@itsmp4.ch</a>
-    <div class="foot-row">
-      <span>© 2026 itsmp4, Luzern</span>
-      <a href="https://www.instagram.com/itsmp4.ch/" target="_blank" rel="noopener">Instagram</a>
-      <a href="eventvideo-luzern">Eventvideos</a>
-      <a href="impressum">Impressum</a>
-      <a href="datenschutz">Datenschutz</a>
+    <div class="foot-card">
+      <div class="foot-top">
+        <p class="foot-title">Let’s connect.</p>
+        <div class="foot-mailbox">
+          <button class="foot-mail" data-copy="hello@itsmp4.ch">
+            <span class="fm-text">hello@itsmp4.ch</span>
+            <span class="fm-hint">Kopieren</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="foot-cols">
+        <div>
+          <span class="foot-label">Seiten</span>
+          <a href="referenzen">Work</a>
+          <a href="kontakt">Contact</a>
+          <a href="eventvideo-luzern">Eventvideos</a>
+        </div>
+        <div>
+          <span class="foot-label">itsmp4</span>
+          <span>Videograf</span>
+          <span>Luzern, Schweiz</span>
+        </div>
+        <div>
+          <span class="foot-label">Social</span>
+          <a href="https://www.instagram.com/itsmp4.ch/" target="_blank" rel="noopener">@itsmp4.ch ↗</a>
+          <a href="mailto:hello@itsmp4.ch">hello@itsmp4.ch</a>
+        </div>
+        <div class="foot-up">
+          <button data-top>Nach oben ↑</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 itsmp4</span>
+      <span><a href="impressum">Impressum</a> · <a href="datenschutz">Datenschutz</a></span>
     </div>
   </footer>
 <!-- /build:footer -->

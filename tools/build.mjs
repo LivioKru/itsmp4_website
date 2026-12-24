@@ -301,6 +301,7 @@ function header(key, pre) {
   const link = ([href, label, k]) =>
     `<a href="${pre}${href}"${k === key ? ' aria-current="page"' : ""}><span class="roll" data-text="${label}">${label}</span></a>`;
   return `  <header class="site-header">
+    <p class="nav-tag">Videograf<span> · ${SITE.city}</span></p>
     <a class="brand" href="${home}" aria-label="itsmp4, zur Startseite">
       <img src="${pre}assets/img/itsmp4-logo.png" alt="itsmp4" width="1326" height="228">
     </a>
@@ -312,13 +313,40 @@ function header(key, pre) {
 
 function footer(pre) {
   return `  <footer class="site-foot">
-    <a class="foot-mail" href="mailto:${SITE.mail}">${SITE.mail}</a>
-    <div class="foot-row">
-      <span>© ${new Date().getFullYear()} ${SITE.name}, ${SITE.city}</span>
-      <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
-${FOOT_LINKS.map(([href, label]) => `      <a href="${pre}${href}">${label}</a>`).join("\n")}
-      <a href="${pre}impressum">Impressum</a>
-      <a href="${pre}datenschutz">Datenschutz</a>
+    <div class="foot-card">
+      <div class="foot-top">
+        <p class="foot-title">Let’s connect.</p>
+        <div class="foot-mailbox">
+          <button class="foot-mail" data-copy="${SITE.mail}">
+            <span class="fm-text">${SITE.mail}</span>
+            <span class="fm-hint">Kopieren</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="foot-cols">
+        <div>
+          <span class="foot-label">Seiten</span>
+${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${pre}${href}">${label}</a>`).join("\n")}
+        </div>
+        <div>
+          <span class="foot-label">${SITE.name}</span>
+          <span>Videograf</span>
+          <span>${SITE.city}, Schweiz</span>
+        </div>
+        <div>
+          <span class="foot-label">Social</span>
+          <a href="${SITE.instagram}" target="_blank" rel="noopener">${SITE.instagramHandle} ↗</a>
+          <a href="mailto:${SITE.mail}">${SITE.mail}</a>
+        </div>
+        <div class="foot-up">
+          <button data-top>Nach oben ↑</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© ${new Date().getFullYear()} ${SITE.name}</span>
+      <span><a href="${pre}impressum">Impressum</a> · <a href="${pre}datenschutz">Datenschutz</a></span>
     </div>
   </footer>`;
 }
@@ -365,17 +393,6 @@ function mosaic(films) {
   if (rest.length) out.push([rest.shift(), "t-full"]);
   return out;
 }
-
-// Startseite: grosse Titel, der aktive Film läuft formatfüllend dahinter
-const indexShot = (p) =>
-  `        <div class="ri-shot" data-format="${p.format}"><video muted loop playsinline preload="none" data-src="${p.preview || p.video}" data-poster="${p.poster}"></video></div>`;
-const indexItem = (p) => `        <li class="ri-item" data-format="${p.format}">
-          <a class="ri-link" href="referenzen#${p.slug}" data-film="${p.video}" data-poster="${p.poster}" data-meta="${esc(`${p.category} · ${monthYear(p.date)}`)}">
-            <span class="ri-title">${esc(p.title)}</span>
-            <span class="ri-meta">${esc(p.category)}, ${monthYear(p.date)}</span>
-          </a>
-          <span class="wi-title" hidden>${linkedTitle(p)}</span>
-        </li>`;
 
 // Titel mit verlinkten Namen, z.B. «Timeless Tunes × <a>Frizzli</a>»
 function linkedTitle(p) {
@@ -559,10 +576,7 @@ for (const page of PAGES) {
     const others = REAL.filter((p) => p.category === "Event" && p.slug !== page.feature);
     html = inject(html, "grid", others.map(eventItem).join("\n"), page.file);
   }
-  if (page.key === "home") {
-    html = inject(html, "shots", PROJECTS.map(indexShot).join("\n"), page.file);
-    html = inject(html, "index", PROJECTS.map(indexItem).join("\n"), page.file);
-  }
+  if (page.key === "home") html = inject(html, "grid", PROJECTS.map((p) => workItem(p)).join("\n"), page.file);
   if (page.key === "work") {
     const cats = ["Alle", ...new Set(PROJECTS.map((p) => p.category))];
     html = inject(html, "filters", cats.map((c, i) => `      <button aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("\n"), page.file);
