@@ -574,12 +574,11 @@ html.film-open { overflow: hidden; }
 .about-text strong { color: var(--paper); font-weight: 600; }
 .about-text h2:not(.lead) { margin: 44px 0 10px; font-family: var(--display); font-weight: 600; font-size: 22px; }
 
-/* Startseite: Filme direkt unter dem Video, zu zweit nebeneinander */
-.home-work { padding-top: clamp(80px, 9vw, 130px); scroll-margin-top: 0; }
-.home-work .title { margin-bottom: clamp(36px, 4.5vw, 64px); font-size: clamp(44px, 7vw, 108px); }
+/* Eventseite: weitere Filme zu zweit nebeneinander */
 @media (min-width: 561px) {
-  .home-work .work-grid, .events-more .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .events-more .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Startseite: «Play the work» und «Work» scrollen zu den Filmen */
 @media (prefers-reduced-motion: no-preference) { html:has(body.home) { scroll-behavior: smooth; } }
 
 /* Leistungsseite: Film gross, darunter Text und weitere Eventfilme */

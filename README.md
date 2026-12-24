@@ -28,15 +28,15 @@ Bereiche zwischen `<!-- build:… -->` und `<!-- /build:… -->` nicht von Hand
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite: Hintergrundvideo mit Logo, «Play the work» scrollt zu allen Filmen direkt darunter |
-| `referenzen.html` | WORK: Mosaik mit allen Filmen (Anordnung rechnet der Build selbst, Vorschau beim Überfahren), Filme öffnen sich im Pop-up |
+| `index.html` | Startseite: Hintergrundvideo mit Logo, «Play the work» und «Work» scrollen zum Mosaik mit allen Filmen direkt darunter (Anordnung rechnet der Build selbst, Vorschau beim Überfahren, Pop-up beim Klick) |
+| `referenzen.html` | leitet auf die Filme der Startseite weiter (`/#work`), eine eigene Work-Seite gibt es nicht mehr |
 | `eventvideo-luzern.html` | Leistungsseite Eventvideos & Aftermovies – Orofani läuft dort als Hauptfilm (`feature` in `PAGES`) |
 | `ueber-mich.html` | leitet auf die Startseite weiter (About gibt es nicht mehr) |
 | `kontakt.html` | CONTACT – «Let’s connect.», E-Mail und Instagram |
 | `impressum.html`, `datenschutz.html` | automatisch erzeugt – **Adresse in `LEGAL` (tools/build.mjs) ausfüllen** |
 | `404.html` | Fehlerseite |
 | `videograf-luzern.html`, `musikvideo-luzern.html` usw. | alte Leistungsseiten – leiten nur noch weiter (`REDIRECTS` in `tools/build.mjs`) |
-| `projekte/<name>.html` | alte Projektseiten – leiten auf `referenzen.html#<name>` weiter und öffnen dort den Film |
+| `projekte/<name>.html` | alte Projektseiten – leiten auf `/#<name>` weiter und öffnen dort den Film |
 
 Die Adressen `referenzen.html`, `ueber-mich.html` und `kontakt.html` bleiben bewusst gleich,
 damit bestehende Google-Treffer und Links weiter funktionieren.

@@ -29,11 +29,11 @@
   document.querySelector("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
   /* ---------- Adressen ohne «.html» ---------- */
-  // Alte Adressen (z.B. /referenzen.html) funktionieren weiter, in der Adresszeile steht aber die kurze Form
+  // Alte Adressen (z.B. /kontakt.html) funktionieren weiter, in der Adresszeile steht aber die kurze Form
   if (location.protocol !== "file:" && /\.html$/.test(location.pathname)) {
     history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
   }
-  // Fehlerseite: Adresse mit Schrägstrich am Ende (z.B. /referenzen/) -> /referenzen
+  // Fehlerseite: Adresse mit Schrägstrich am Ende (z.B. /kontakt/) -> /kontakt
   if (document.body.dataset.page === "404" && /.\/$/.test(location.pathname)) {
     location.replace(location.pathname.replace(/\/+$/, "") + location.search + location.hash);
   }
@@ -79,7 +79,10 @@
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || a.hasAttribute("download")) return;
-    if (url.pathname === location.pathname && url.search === location.search) return;
+    if (url.pathname === location.pathname && url.search === location.search) {
+      if (document.body.classList.contains("menu-open")) menuBtn.click(); // «Work» im Menü scrollt auf derselben Seite
+      return;
+    }
     e.preventDefault();
     document.body.classList.remove("menu-open");
     document.body.classList.add("is-leaving");
@@ -182,7 +185,7 @@
       e.preventDefault();
       open(a);
     });
-    // Direktlink: /referenzen#orofanie
+    // Direktlink: /#orofanie
     const openFromHash = () => {
       const a = location.hash && list.querySelector(`a[href="#${CSS.escape(location.hash.slice(1))}"]`);
       if (a && !dlg.open) open(a);

@@ -4,11 +4,6 @@
     <loc>https://itsmp4.ch/</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://itsmp4.ch/referenzen</loc>
-    <lastmod>2026-12-24</lastmod>
-    <priority>0.8</priority>
     <image:image><image:loc>https://itsmp4.ch/assets/img/human-motion-collective.jpg</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://itsmp4.ch/assets/img/human-motion-collective.jpg</video:thumbnail_loc>

@@ -48,14 +48,15 @@ const SITE = {
 const REDIRECTS = {
   "ueber-mich.html": "/",
   "videograf-luzern.html": "/",
-  "imagefilm-luzern.html": "referenzen",
-  "social-media-video-luzern.html": "referenzen",
-  "musikvideo-luzern.html": "referenzen",
+  "referenzen.html": "/#work",
+  "imagefilm-luzern.html": "/#work",
+  "social-media-video-luzern.html": "/#work",
+  "musikvideo-luzern.html": "/#work",
 };
 
 /* --------------------------------------------------------------------------
-   Adressen ohne «.html»: Die Dateien heissen weiter z.B. referenzen.html,
-   GitHub Pages liefert sie aber auch unter /referenzen aus. Alle Links,
+   Adressen ohne «.html»: Die Dateien heissen weiter z.B. kontakt.html,
+   GitHub Pages liefert sie aber auch unter /kontakt aus. Alle Links,
    Canonicals und die Sitemap nutzen deshalb die kurze Adresse.
    -------------------------------------------------------------------------- */
 
@@ -72,16 +73,6 @@ const PAGES = [
     description:
       "Eventvideos, Aftermovies, Musik und eigene Projekte: Filme von itsmp4 aus Luzern und der Zentralschweiz.",
     preload: "assets/img/startseite-reel.jpg",
-  },
-  {
-    file: "referenzen.html",
-    url: "/referenzen",
-    key: "work",
-    type: "CollectionPage",
-    crumb: "Selected Work",
-    title: "Selected Work | Filme von itsmp4",
-    description:
-      "Alle Filme von itsmp4 aus Luzern: Clubnächte, Fashion Show, DJ-Set und eigene Projekte.",
   },
   {
     file: "eventvideo-luzern.html",
@@ -122,7 +113,7 @@ const PAGES = [
 const FOOT_LINKS = [["eventvideo-luzern", "Eventvideos"]];
 
 const NAV = [
-  ["referenzen", "Work", "work"],
+  ["#work", "Work", "work"],
   ["kontakt", "Contact", "contact"],
 ];
 
@@ -168,8 +159,8 @@ const ctx = { window: {} };
 vm.runInNewContext(read("assets/js/projects.js"), ctx);
 const PROJECTS = ctx.window.PROJECTS;
 const REAL = PROJECTS.filter((p) => !p.placeholder);
-// Filme haben keine eigene Seite mehr – sie öffnen sich auf der Work-Seite
-const projectUrl = (p) => `/referenzen#${p.slug}`;
+// Filme haben keine eigene Seite mehr – sie öffnen sich auf der Startseite
+const projectUrl = (p) => `/#${p.slug}`;
 // «Eventfilm», sonst einfach «Film»
 const kindOf = (p) => (p.category === "Event" ? "Eventfilm" : "Film");
 // "2026-08-22" -> "August 2026"
@@ -299,7 +290,7 @@ function head(page, pre, extraLd = []) {
 function header(key, pre) {
   const home = pre || "./"; // Startseite ohne «index.html» in der Adresse
   const link = ([href, label, k]) =>
-    `<a href="${pre}${href}"${k === key ? ' aria-current="page"' : ""}><span class="roll" data-text="${label}">${label}</span></a>`;
+    `<a href="${href[0] === "#" ? home : pre}${href}"${k === key ? ' aria-current="page"' : ""}><span class="roll" data-text="${label}">${label}</span></a>`;
   return `  <header class="site-header">
     <p class="nav-tag">Videograf<span> · ${SITE.city}</span></p>
     <a class="brand" href="${home}" aria-label="itsmp4, zur Startseite">
@@ -327,7 +318,7 @@ function footer(pre) {
       <div class="foot-cols">
         <div>
           <span class="foot-label">Seiten</span>
-${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${pre}${href}">${label}</a>`).join("\n")}
+${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${href[0] === "#" ? pre || "./" : pre}${href}">${label}</a>`).join("\n")}
         </div>
         <div>
           <span class="foot-label">${SITE.name}</span>
@@ -376,7 +367,7 @@ function workItem(p, tile = "") {
         </li>`;
 }
 
-// Mosaik auf der Work-Seite: erster Querfilm über die ganze Breite, danach
+// Mosaik auf der Startseite: erster Querfilm über die ganze Breite, danach
 // Hochformat neben Querformat (Seite wechselt), übrige Querfilme zu zweit.
 // Rechnet sich selbst aus, egal wie viele Filme in projects.js stehen.
 function mosaic(films) {
@@ -403,11 +394,11 @@ function linkedTitle(p) {
   return html;
 }
 
-// Leistungsseite: weitere Eventfilme, Klick öffnet den Film auf der Work-Seite
+// Leistungsseite: weitere Eventfilme, Klick öffnet den Film auf der Startseite
 function eventItem(p) {
   const crop = p.crop ? ` style="object-position: ${esc(p.crop)}"` : "";
   return `        <li class="work-item" data-format="${p.format}">
-          <a class="wi-open" href="referenzen#${p.slug}">
+          <a class="wi-open" href="/#${p.slug}">
             <span class="wi-media">
               <img src="${p.poster}" alt="${esc(altOf(p))}" loading="lazy"${crop}>
               <span class="wi-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l15 8-15 8z"/></svg></span>
@@ -448,7 +439,7 @@ ${scripts}
 }
 
 // Weiterleitung für eine alte Adresse (to: relativer Pfad, canonical: Pfad ab Domain)
-function redirectPage(to, canonical = to.startsWith("/") ? to : "/" + to) {
+function redirectPage(to, canonical = "/") {
   return `<!doctype html>
 <html lang="de-CH">
 <head>
@@ -457,7 +448,7 @@ function redirectPage(to, canonical = to.startsWith("/") ? to : "/" + to) {
   <!-- Alte Adresse – automatisch erzeugt von tools/build.mjs -->
   <link rel="canonical" href="${pageUrl(canonical)}">
   <meta http-equiv="refresh" content="0; url=${to}">
-  <script>location.replace("${to}");</script>
+  <script>location.replace(location.hash ? "/" + location.hash : "${to}");</script>
 </head>
 <body>
   <p><a href="${to}">Weiter zu itsmp4</a></p>
@@ -523,11 +514,11 @@ function legalPage(kind) {
    Los geht's
    -------------------------------------------------------------------------- */
 
-// 1) Alte Projektseiten öffnen den Film direkt auf der Work-Seite
+// 1) Alte Projektseiten öffnen den Film direkt auf der Startseite
 fs.rmSync(path.join(ROOT, "projekte"), { recursive: true, force: true });
-PROJECTS.forEach((p) => write(`projekte/${p.slug}.html`, redirectPage(`../referenzen#${p.slug}`, "/referenzen")));
-// /projekte und /projekte/ (Ordner ohne eigene Seite) -> Work
-write("projekte/index.html", redirectPage("../referenzen", "/referenzen"));
+PROJECTS.forEach((p) => write(`projekte/${p.slug}.html`, redirectPage(`/#${p.slug}`)));
+// /projekte und /projekte/ (Ordner ohne eigene Seite) -> Filme auf der Startseite
+write("projekte/index.html", redirectPage("/#work"));
 
 // Weiterleitungen, Impressum, Datenschutz
 Object.entries(REDIRECTS).forEach(([from, to]) => write(from, redirectPage(to)));
@@ -558,7 +549,7 @@ for (const page of PAGES) {
       { ...videoObject(film), "@id": pageUrl(page.url) + "#video", url: pageUrl(page.url) }
     );
   }
-  if (page.key === "work") {
+  if (page.key === "home") {
     extra.push({
       "@type": "ItemList",
       name: "Selected Work | itsmp4",
@@ -576,8 +567,7 @@ for (const page of PAGES) {
     const others = REAL.filter((p) => p.category === "Event" && p.slug !== page.feature);
     html = inject(html, "grid", others.map(eventItem).join("\n"), page.file);
   }
-  if (page.key === "home") html = inject(html, "grid", PROJECTS.map((p) => workItem(p)).join("\n"), page.file);
-  if (page.key === "work") {
+  if (page.key === "home") {
     const cats = ["Alle", ...new Set(PROJECTS.map((p) => p.category))];
     html = inject(html, "filters", cats.map((c, i) => `      <button aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("\n"), page.file);
     html = inject(html, "grid", mosaic(PROJECTS).map(([p, tile]) => workItem(p, tile)).join("\n"), page.file);
@@ -590,7 +580,7 @@ const urls = PAGES.filter((p) => !p.noindex).map((p) => ({
   loc: pageUrl(p.url),
   lastmod: lastmod(p.file),
   priority: p.key === "home" ? "1.0" : "0.8",
-  films: p.key === "work" ? REAL : p.feature ? REAL.filter((f) => f.slug === p.feature) : [],
+  films: p.key === "home" ? REAL : p.feature ? REAL.filter((f) => f.slug === p.feature) : [],
 }));
 write(
   "sitemap.xml",
@@ -670,7 +660,7 @@ write(
 
 ## Seiten
 - [Startseite](${SITE.url}/)
-- [Selected Work](${pageUrl("/referenzen")})
+- [Selected Work](${pageUrl("/#work")})
 - [Eventvideos & Aftermovies](${pageUrl("/eventvideo-luzern")})
 - [Kontakt](${pageUrl("/kontakt")})
 
