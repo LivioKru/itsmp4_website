@@ -33,6 +33,42 @@
 
 window.PROJECTS = [
   {
+    slug: "human-motion-collective",
+    date: "2026-11-16",
+    seconds: 22,
+    location: "Bar59, Luzern",
+    title: "Human Motion Collective",
+    client: "Human Motion Collective",
+    links: [{ text: "Human Motion Collective", url: "https://www.instagram.com/humanmotioncollective/" }],
+    year: 2026,
+    category: "Event",
+    format: "16:9",
+    video: "assets/video/human-motion-collective.mp4",
+    preview: "assets/video/preview/human-motion-collective.mp4",
+    poster: "assets/img/human-motion-collective.jpg",
+    subtitle: "House of Motion 001 in der Bar59 in Luzern.",
+    text: [
+      "Eventfilm zu House of Motion 001, dem ersten Clubabend von Human Motion Collective. DJs, Nebel und Tanzfläche in der Bar59 in Luzern.",
+    ],
+  },
+  {
+    slug: "stadtrausch",
+    date: "2026-11-26",
+    seconds: 34,
+    title: "Stadtrausch",
+    client: "Stadtrausch",
+    year: 2026,
+    category: "Event",
+    format: "9:16",
+    video: "assets/video/stadtrausch.mp4",
+    preview: "assets/video/preview/stadtrausch.mp4",
+    poster: "assets/img/stadtrausch.jpg",
+    subtitle: "Eine Clubnacht mit Stadtrausch.",
+    text: [
+      "DJs, Neonlicht und eine volle Tanzfläche: Eventfilm im Hochformat zur Stadtrausch-Nacht vom 14. November 2026.",
+    ],
+  },
+  {
     slug: "timeless-tunes-frizzli",
     date: "2026-10-17",
     seconds: 39,
@@ -129,7 +165,7 @@ window.PROJECTS = [
     subtitle: "Spec Ad: Ski, Bike und Berge.",
     text: [
       "Ein freier Werbefilm (Spec Ad) für Arc'teryx. Ein eigenes Projekt, nicht im Auftrag der Marke entstanden. Skifahren im Frühlingsschnee, Biken über Wiesen und durch den Wald.",
-      "Gedreht in den Schweizer Bergen, geschnitten und gegradet von Livio Krummenacher.",
+      "Gedreht in den Schweizer Bergen, Schnitt und Color Grading von itsmp4.",
     ],
   },
   {

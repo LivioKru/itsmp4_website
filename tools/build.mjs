@@ -30,18 +30,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = {
   url: "https://itsmp4.ch", // Domain der Website (ohne / am Ende)
   name: "itsmp4",
-  person: "Livio Krummenacher",
-  firstName: "Livio",
-  lastName: "Krummenacher",
-  jobTitle: "Videograf",
   mail: "hello@itsmp4.ch",
   instagram: "https://www.instagram.com/itsmp4.ch/",
   instagramHandle: "@itsmp4.ch",
   city: "Luzern",
   region: "LU",
-  founded: "2026",
   description:
-    "itsmp4 ist das Portfolio von Livio Krummenacher, Videograf aus Luzern. Events, Musik und eigene Projekte.",
+    "Filme aus Luzern: Eventvideos, Aftermovies, Musik und eigene Projekte von itsmp4.",
 };
 
 /* --------------------------------------------------------------------------
@@ -51,7 +46,8 @@ const SITE = {
    Server-Weiterleitungen, deshalb Meta-Refresh + Canonical.)
    -------------------------------------------------------------------------- */
 const REDIRECTS = {
-  "videograf-luzern.html": "ueber-mich",
+  "ueber-mich.html": "/",
+  "videograf-luzern.html": "/",
   "imagefilm-luzern.html": "referenzen",
   "social-media-video-luzern.html": "referenzen",
   "musikvideo-luzern.html": "referenzen",
@@ -72,9 +68,9 @@ const PAGES = [
     url: "/",
     key: "home",
     type: "WebPage",
-    title: "itsmp4 – Livio Krummenacher, Videograf aus Luzern",
+    title: "itsmp4 | Videograf aus Luzern für Events und Musik",
     description:
-      "Filme von Livio Krummenacher, Videograf aus Luzern: Eventvideos, Aftermovies, Musik und eigene Projekte aus Luzern und der Zentralschweiz.",
+      "Eventvideos, Aftermovies, Musik und eigene Projekte: Filme von itsmp4 aus Luzern und der Zentralschweiz.",
     preload: "assets/img/startseite-reel.jpg",
   },
   {
@@ -83,9 +79,9 @@ const PAGES = [
     key: "work",
     type: "CollectionPage",
     crumb: "Selected Work",
-    title: "Selected Work – Filme von Livio Krummenacher | itsmp4",
+    title: "Selected Work | Filme von itsmp4",
     description:
-      "Eventvideos, Aftermovies, Musik und eigene Projekte: alle Filme von Livio Krummenacher, Videograf aus Luzern.",
+      "Alle Filme von itsmp4 aus Luzern: Clubnächte, Fashion Show, DJ-Set und eigene Projekte.",
   },
   {
     file: "eventvideo-luzern.html",
@@ -93,22 +89,12 @@ const PAGES = [
     key: "events",
     type: "WebPage",
     crumb: "Eventvideos & Aftermovies",
-    title: "Eventvideograf Luzern – Eventvideos & Aftermovies | itsmp4",
+    title: "Eventvideos & Aftermovies in Luzern | itsmp4",
     description:
-      "Eventvideos und Aftermovies aus Luzern und der Zentralschweiz: Livio Krummenacher filmt Partys, Clubnächte und Shows – quer oder im Hochformat für Instagram und TikTok.",
+      "Eventvideos und Aftermovies aus Luzern und der Zentralschweiz: itsmp4 filmt Partys, Clubnächte und Shows, quer oder im Hochformat für Instagram und TikTok.",
     image: "assets/img/orofanie.jpg",
     ogVideo: "assets/video/orofanie.mp4",
     feature: "orofanie", // Film, der auf der Seite gross läuft
-  },
-  {
-    file: "ueber-mich.html",
-    url: "/ueber-mich",
-    key: "about",
-    type: "ProfilePage",
-    crumb: "Über mich",
-    title: "Über mich – Livio Krummenacher, Videograf aus Luzern | itsmp4",
-    description:
-      "Livio Krummenacher, Videograf aus Luzern. Kamera, Schnitt und Farbe macht er selbst.",
   },
   {
     file: "kontakt.html",
@@ -116,9 +102,9 @@ const PAGES = [
     key: "contact",
     type: "ContactPage",
     crumb: "Kontakt",
-    title: "Kontakt – Livio Krummenacher, Videograf aus Luzern | itsmp4",
+    title: "Kontakt | itsmp4 Luzern",
     description:
-      "Kontakt zu Livio Krummenacher, Videograf aus Luzern: hello@itsmp4.ch",
+      "Schreib itsmp4 aus Luzern: hello@itsmp4.ch oder @itsmp4.ch auf Instagram.",
   },
   {
     file: "404.html",
@@ -126,18 +112,17 @@ const PAGES = [
     key: "404",
     type: "WebPage",
     title: "Kein Signal | itsmp4",
-    description: "Diese Seite gibt es nicht. Zurück zum Filmportfolio von Livio Krummenacher.",
+    description: "Diese Seite gibt es nicht. Zurück zum Filmportfolio von itsmp4.",
     noindex: true,
     pre: "/", // 404 kann unter jeder Adresse erscheinen -> absolute Pfade
   },
 ];
 
-// Nur im Footer (Hauptnavigation bleibt bei drei Punkten)
+// Nur im Footer (Hauptnavigation bleibt bei zwei Punkten)
 const FOOT_LINKS = [["eventvideo-luzern", "Eventvideos"]];
 
 const NAV = [
   ["referenzen", "Work", "work"],
-  ["ueber-mich", "About", "about"],
   ["kontakt", "Contact", "contact"],
 ];
 
@@ -195,27 +180,20 @@ const monthYear = (d) => `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
    Schema.org (JSON-LD)
    -------------------------------------------------------------------------- */
 const ID = {
-  person: SITE.url + "/#livio",
+  brand: SITE.url + "/#itsmp4",
   website: SITE.url + "/#website",
 };
 
-const person = {
-  "@type": "Person",
-  "@id": ID.person,
-  name: SITE.person,
-  givenName: SITE.firstName,
-  familyName: SITE.lastName,
-  alternateName: SITE.name,
-  jobTitle: SITE.jobTitle,
-  description:
-    "Videograf aus Luzern. Events, Musik und eigene Projekte.",
+const brand = {
+  "@type": "Organization",
+  "@id": ID.brand,
+  name: SITE.name,
+  description: SITE.description,
+  logo: abs("assets/img/icon-512.png"),
   image: abs("assets/img/og-image.jpg"),
-  url: pageUrl("/ueber-mich"),
+  url: pageUrl("/"),
   email: SITE.mail,
-  homeLocation: { "@type": "Place", name: "Luzern, Schweiz" },
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: "CH" },
-  knowsLanguage: ["de", "de-CH"],
-  knowsAbout: ["Film", "Videografie", "Eventfilm", "Eventvideo", "Aftermovie", "Musikvideo", "Kamera", "Videoschnitt", "Color Grading", "Visual Storytelling"],
   sameAs: [SITE.instagram],
 };
 
@@ -224,11 +202,10 @@ const website = {
   "@id": ID.website,
   url: SITE.url + "/",
   name: SITE.name,
-  alternateName: ["itsmp4.ch", `${SITE.name} – ${SITE.person}`],
+  alternateName: "itsmp4.ch",
   description: SITE.description,
   inLanguage: "de-CH",
-  author: { "@id": ID.person },
-  publisher: { "@id": ID.person },
+  publisher: { "@id": ID.brand },
 };
 
 function breadcrumb(items) {
@@ -245,7 +222,7 @@ function videoObject(p) {
   return {
     "@type": "VideoObject",
     "@id": pageUrl(projectUrl(p)),
-    name: `${p.title} – ${kindOf(p)} von ${SITE.person}`,
+    name: `${p.title}, ${kindOf(p)} von ${SITE.name}`,
     description: descOf(p),
     thumbnailUrl: [abs(p.poster)],
     uploadDate: withZone(p.date),
@@ -254,7 +231,7 @@ function videoObject(p) {
     encodingFormat: "video/mp4",
     url: pageUrl(projectUrl(p)),
     inLanguage: "de-CH",
-    creator: { "@id": ID.person },
+    creator: { "@id": ID.brand },
     ...(p.location ? { contentLocation: { "@type": "Place", name: p.location } } : {}),
   };
 }
@@ -271,11 +248,11 @@ function jsonld(page, extra = []) {
     description: page.description,
     inLanguage: "de-CH",
     isPartOf: { "@id": ID.website },
-    ...(page.type === "ProfilePage" ? { mainEntity: { "@id": ID.person } } : { about: { "@id": ID.person } }),
+    about: { "@id": ID.brand },
     primaryImageOfPage: abs(page.image || "assets/img/og-image.jpg"),
     ...(crumbs.length > 1 ? { breadcrumb: breadcrumb(crumbs) } : {}),
   };
-  const graph = { "@context": "https://schema.org", "@graph": [person, website, webpage, ...extra] };
+  const graph = { "@context": "https://schema.org", "@graph": [brand, website, webpage, ...extra] };
   return `<script type="application/ld+json">\n${JSON.stringify(graph)}\n</script>`;
 }
 
@@ -289,7 +266,7 @@ function head(page, pre, extraLd = []) {
   <meta name="description" content="${esc(page.description)}">
   <meta name="robots" content="${robots}">
   <link rel="canonical" href="${pageUrl(page.url)}">
-  <meta name="author" content="${SITE.person}">
+  <meta name="author" content="${SITE.name}">
   <meta name="theme-color" content="#000000">
   <meta name="geo.region" content="CH-${SITE.region}">
   <meta name="geo.placename" content="${SITE.city}">
@@ -324,8 +301,7 @@ function header(key, pre) {
   const link = ([href, label, k]) =>
     `<a href="${pre}${href}"${k === key ? ' aria-current="page"' : ""}><span class="roll" data-text="${label}">${label}</span></a>`;
   return `  <header class="site-header">
-    <p class="nav-tag">${SITE.person}<span> · Videograf</span></p>
-    <a class="brand" href="${home}" aria-label="itsmp4 – zur Startseite">
+    <a class="brand" href="${home}" aria-label="itsmp4, zur Startseite">
       <img src="${pre}assets/img/itsmp4-logo.png" alt="itsmp4" width="1326" height="228">
     </a>
     <nav class="nav" aria-label="Hauptnavigation">${NAV.map(link).join("")}</nav>
@@ -336,40 +312,13 @@ function header(key, pre) {
 
 function footer(pre) {
   return `  <footer class="site-foot">
-    <div class="foot-card">
-      <div class="foot-top">
-        <p class="foot-title">Let’s connect.</p>
-        <div class="foot-mailbox">
-          <button class="foot-mail" data-copy="${SITE.mail}">
-            <span class="fm-text">${SITE.mail}</span>
-            <span class="fm-hint">Kopieren</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="foot-cols">
-        <div>
-          <span class="foot-label">Seiten</span>
-${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${pre}${href}">${label}</a>`).join("\n")}
-        </div>
-        <div>
-          <span class="foot-label">${SITE.person}</span>
-          <span>Videograf</span>
-          <span>${SITE.city}, Schweiz</span>
-        </div>
-        <div>
-          <span class="foot-label">Social</span>
-          <a href="${SITE.instagram}" target="_blank" rel="noopener">${SITE.instagramHandle} ↗</a>
-          <a href="mailto:${SITE.mail}">${SITE.mail}</a>
-        </div>
-        <div class="foot-up">
-          <button data-top>Nach oben ↑</button>
-        </div>
-      </div>
-    </div>
-    <div class="foot-legal">
-      <span>© ${new Date().getFullYear()} ${SITE.name} · ${SITE.person}</span>
-      <span><a href="${pre}impressum">Impressum</a> · <a href="${pre}datenschutz">Datenschutz</a></span>
+    <a class="foot-mail" href="mailto:${SITE.mail}">${SITE.mail}</a>
+    <div class="foot-row">
+      <span>© ${new Date().getFullYear()} ${SITE.name}, ${SITE.city}</span>
+      <a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram</a>
+${FOOT_LINKS.map(([href, label]) => `      <a href="${pre}${href}">${label}</a>`).join("\n")}
+      <a href="${pre}impressum">Impressum</a>
+      <a href="${pre}datenschutz">Datenschutz</a>
     </div>
   </footer>`;
 }
@@ -377,14 +326,14 @@ ${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${pre}${hre
 /* --------------------------------------------------------------------------
    Projekte in der Work-Liste
    -------------------------------------------------------------------------- */
-const altOf = (p) => `${p.title} – ${kindOf(p)} von ${SITE.person}`;
+const altOf = (p) => `${p.title}, ${kindOf(p)} von ${SITE.name}`;
 
 // Raster: Standbild + stummer Vorschau-Loop (läuft beim Überfahren), Klick öffnet den Film im Pop-up
-function workItem(p) {
+function workItem(p, tile = "") {
   const meta = `${p.category} · ${monthYear(p.date)}`;
   // Ausschnitt in der Kachel, z.B. "50% 30%" (Standard: Mitte)
   const crop = p.crop ? ` style="object-position: ${esc(p.crop)}"` : "";
-  return `        <li class="work-item" id="${p.slug}" data-format="${p.format}" data-cat="${esc(p.category)}">
+  return `        <li class="work-item${tile ? ` ${tile}` : ""}" id="${p.slug}" data-format="${p.format}" data-cat="${esc(p.category)}">
           <a class="wi-open" href="#${p.slug}" data-film="${p.video}" data-poster="${p.poster}" data-title="${esc(p.title)}" data-meta="${esc(meta)}">
             <span class="wi-media">
               <img src="${p.poster}" alt="${esc(altOf(p))}" loading="lazy"${crop}>
@@ -398,6 +347,35 @@ function workItem(p) {
           </span>
         </li>`;
 }
+
+// Mosaik auf der Work-Seite: erster Querfilm über die ganze Breite, danach
+// Hochformat neben Querformat (Seite wechselt), übrige Querfilme zu zweit.
+// Rechnet sich selbst aus, egal wie viele Filme in projects.js stehen.
+function mosaic(films) {
+  const wide = films.filter((p) => p.format !== "9:16");
+  const tall = films.filter((p) => p.format === "9:16");
+  const out = [];
+  if (wide.length) out.push([wide.shift(), "t-full"]);
+  for (let left = true; tall.length && wide.length; left = !left) {
+    const pair = [[tall.shift(), "t-tall"], [wide.shift(), "t-wide"]];
+    out.push(...(left ? pair : pair.reverse()));
+  }
+  const rest = [...wide, ...tall];
+  while (rest.length > 1) out.push([rest.shift(), "t-half"], [rest.shift(), "t-half"]);
+  if (rest.length) out.push([rest.shift(), "t-full"]);
+  return out;
+}
+
+// Startseite: grosse Titel, der aktive Film läuft formatfüllend dahinter
+const indexShot = (p) =>
+  `        <div class="ri-shot" data-format="${p.format}"><video muted loop playsinline preload="none" data-src="${p.preview || p.video}" data-poster="${p.poster}"></video></div>`;
+const indexItem = (p) => `        <li class="ri-item" data-format="${p.format}">
+          <a class="ri-link" href="referenzen#${p.slug}" data-film="${p.video}" data-poster="${p.poster}" data-meta="${esc(`${p.category} · ${monthYear(p.date)}`)}">
+            <span class="ri-title">${esc(p.title)}</span>
+            <span class="ri-meta">${esc(p.category)}, ${monthYear(p.date)}</span>
+          </a>
+          <span class="wi-title" hidden>${linkedTitle(p)}</span>
+        </li>`;
 
 // Titel mit verlinkten Namen, z.B. «Timeless Tunes × <a>Frizzli</a>»
 function linkedTitle(p) {
@@ -453,7 +431,7 @@ ${scripts}
 }
 
 // Weiterleitung für eine alte Adresse (to: relativer Pfad, canonical: Pfad ab Domain)
-function redirectPage(to, canonical = "/" + to) {
+function redirectPage(to, canonical = to.startsWith("/") ? to : "/" + to) {
   return `<!doctype html>
 <html lang="de-CH">
 <head>
@@ -475,7 +453,7 @@ function redirectPage(to, canonical = "/" + to) {
    Impressum & Datenschutz
    -------------------------------------------------------------------------- */
 const LEGAL = {
-  owner: SITE.person,
+  owner: SITE.name,
   // Postadresse (Strasse, PLZ Ort) – nötig, sobald du Aufträge annimmst
   address: "",
   host: "GitHub Pages (GitHub Inc., USA)",
@@ -489,7 +467,7 @@ function legalPage(kind) {
     type: "WebPage",
     crumb: isImp ? "Impressum" : "Datenschutz",
     title: isImp ? "Impressum | itsmp4" : "Datenschutz | itsmp4",
-    description: isImp ? `Impressum von itsmp4, dem Filmportfolio von ${SITE.person}.` : `Datenschutzerklärung von itsmp4, dem Filmportfolio von ${SITE.person}.`,
+    description: isImp ? "Impressum und Kontakt von itsmp4." : "Datenschutzerklärung von itsmp4.",
     noindex: true,
   };
   const main = isImp
@@ -499,15 +477,15 @@ function legalPage(kind) {
       <p>${esc(LEGAL.owner)}<br>${LEGAL.address ? `${esc(LEGAL.address)}<br>` : ""}Schweiz</p>
       <p>E-Mail: <a href="mailto:${SITE.mail}">${SITE.mail}</a></p>
       <h2>Über diese Website</h2>
-      <p>${SITE.name} ist das Filmportfolio von ${SITE.person}, Videograf aus ${SITE.city}.</p>
+      <p>${SITE.name} ist ein Filmportfolio aus ${SITE.city}.</p>
       <h2>Haftung</h2>
       <p>Die Inhalte dieser Website wurden sorgfältig erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Für Inhalte verlinkter externer Seiten sind ausschliesslich deren Betreiber verantwortlich.</p>
       <h2>Urheberrecht</h2>
-      <p>Videos, Fotos und Texte auf dieser Website gehören ${SITE.person} bzw. den jeweiligen Rechteinhabern. Verwendung nur mit schriftlicher Erlaubnis.</p>
+      <p>Videos, Fotos und Texte auf dieser Website gehören ${SITE.name} bzw. den jeweiligen Rechteinhabern. Verwendung nur mit schriftlicher Erlaubnis.</p>
     </div>`
     : `    <h1 class="title">Datenschutz</h1>
     <div class="legal">
-      <p>Diese Website ist das Filmportfolio von ${SITE.person} (${SITE.name}). Es werden so wenige Daten wie möglich bearbeitet. Massgebend ist das Schweizer Datenschutzgesetz (DSG).</p>
+      <p>Diese Website ist das Filmportfolio von ${SITE.name}. Es werden so wenige Daten wie möglich bearbeitet. Massgebend ist das Schweizer Datenschutzgesetz (DSG).</p>
       <h2>Verantwortlich</h2>
       <p>${esc(LEGAL.owner)}, <a href="mailto:${SITE.mail}">${SITE.mail}</a></p>
       <h2>Keine Cookies, kein Tracking</h2>
@@ -552,7 +530,7 @@ for (const page of PAGES) {
         name: "Eventvideos & Aftermovies",
         serviceType: ["Eventvideo", "Aftermovie", "Videoproduktion"],
         description: page.description,
-        provider: { "@id": ID.person },
+        provider: { "@id": ID.brand },
         areaServed: [
           { "@type": "City", name: "Luzern" },
           { "@type": "AdministrativeArea", name: "Zentralschweiz" },
@@ -566,7 +544,7 @@ for (const page of PAGES) {
   if (page.key === "work") {
     extra.push({
       "@type": "ItemList",
-      name: "Selected Work – itsmp4",
+      name: "Selected Work | itsmp4",
       itemListElement: REAL.map((p, n) => ({ "@type": "ListItem", position: n + 1, item: { "@id": pageUrl(projectUrl(p)) } })),
     });
     extra.push(...REAL.map(videoObject));
@@ -581,10 +559,14 @@ for (const page of PAGES) {
     const others = REAL.filter((p) => p.category === "Event" && p.slug !== page.feature);
     html = inject(html, "grid", others.map(eventItem).join("\n"), page.file);
   }
+  if (page.key === "home") {
+    html = inject(html, "shots", PROJECTS.map(indexShot).join("\n"), page.file);
+    html = inject(html, "index", PROJECTS.map(indexItem).join("\n"), page.file);
+  }
   if (page.key === "work") {
     const cats = ["Alle", ...new Set(PROJECTS.map((p) => p.category))];
     html = inject(html, "filters", cats.map((c, i) => `      <button aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("\n"), page.file);
-    html = inject(html, "grid", PROJECTS.map(workItem).join("\n"), page.file);
+    html = inject(html, "grid", mosaic(PROJECTS).map(([p, tile]) => workItem(p, tile)).join("\n"), page.file);
   }
   write(page.file, html);
 }
@@ -611,7 +593,7 @@ ${urls
     <image:image><image:loc>${abs(f.poster)}</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>${abs(f.poster)}</video:thumbnail_loc>
-      <video:title>${esc(f.title)} – ${kindOf(f)} von ${SITE.person}</video:title>
+      <video:title>${esc(f.title)}, ${kindOf(f)} von ${SITE.name}</video:title>
       <video:description>${esc(short(descOf(f), 1000))}</video:description>
       <video:content_loc>${abs(f.video)}</video:content_loc>
       <video:duration>${f.seconds}</video:duration>
@@ -629,13 +611,11 @@ ${urls
 // 4) robots.txt – Suchmaschinen und KI-Crawler ausdrücklich willkommen
 write(
   "robots.txt",
-  `# itsmp4 – Filmportfolio von ${SITE.person}
+  `# itsmp4 | Filmportfolio
 User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /videos/
-Disallow: /livio.html
-Disallow: /livio_files/
 Disallow: /projekt.html
 
 # KI-Suchmaschinen (ChatGPT, Claude, Perplexity, Google Gemini) dürfen die Seite lesen
@@ -661,13 +641,12 @@ Sitemap: ${SITE.url}/sitemap.xml
 // 5) llms.txt – kompakte Zusammenfassung für KI-Assistenten
 write(
   "llms.txt",
-  `# itsmp4 – Filmportfolio von ${SITE.person}
+  `# itsmp4 | Filmportfolio
 
 > ${SITE.description}
 
 ## Auf einen Blick
-- Name: ${SITE.person}, Videograf
-- Portfolio: ${SITE.name}
+- Name: ${SITE.name}, Videografie
 - Fokus: Events, Musik und eigene Projekte
 - Arbeitsweise: Kamera, Schnitt und Farbkorrektur selbst
 - Basis: ${SITE.city}, Zentralschweiz
@@ -679,7 +658,6 @@ write(
 - [Startseite](${SITE.url}/)
 - [Selected Work](${pageUrl("/referenzen")})
 - [Eventvideos & Aftermovies](${pageUrl("/eventvideo-luzern")})
-- [Über mich – ${SITE.person}](${pageUrl("/ueber-mich")})
 - [Kontakt](${pageUrl("/kontakt")})
 
 ## Selected Work

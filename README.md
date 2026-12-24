@@ -28,10 +28,10 @@ Bereiche zwischen `<!-- build:… -->` und `<!-- /build:… -->` nicht von Hand
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Startseite – Hintergrundvideo, Logo, «Play the work», darunter kurzer Text und Footer |
-| `referenzen.html` | WORK – Raster mit allen Filmen (Vorschau beim Überfahren), Filme öffnen sich im Pop-up |
+| `index.html` | Startseite: Hintergrundvideo mit Logo, darunter alle Filme als grosse Titel, der aktive Film läuft dahinter |
+| `referenzen.html` | WORK: Mosaik mit allen Filmen (Anordnung rechnet der Build selbst, Vorschau beim Überfahren), Filme öffnen sich im Pop-up |
 | `eventvideo-luzern.html` | Leistungsseite Eventvideos & Aftermovies – Orofani läuft dort als Hauptfilm (`feature` in `PAGES`) |
-| `ueber-mich.html` | ABOUT |
+| `ueber-mich.html` | leitet auf die Startseite weiter (About gibt es nicht mehr) |
 | `kontakt.html` | CONTACT – «Let’s connect.», E-Mail und Instagram |
 | `impressum.html`, `datenschutz.html` | automatisch erzeugt – **Adresse in `LEGAL` (tools/build.mjs) ausfüllen** |
 | `404.html` | Fehlerseite |
@@ -72,7 +72,6 @@ avconvert -s input.mov -o assets/video/name.mp4 -p Preset1920x1080
 
 ## Vor dem Hochladen
 - Impressum: Postadresse in `LEGAL.address` (tools/build.mjs) eintragen und neu bauen – nötig, weil die Website jetzt Eventvideos anbietet
-- `livio.html` und `livio_files/` löschen (gespeicherte fremde Webseite)
 - Ordner `videos/` und `tools/` müssen nicht online
 
 ## Nach dem Hochladen

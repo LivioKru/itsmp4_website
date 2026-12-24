@@ -1,10 +1,9 @@
-# itsmp4 – Filmportfolio von Livio Krummenacher
+# itsmp4 | Filmportfolio
 
-> itsmp4 ist das Portfolio von Livio Krummenacher, Videograf aus Luzern. Events, Musik und eigene Projekte.
+> Filme aus Luzern: Eventvideos, Aftermovies, Musik und eigene Projekte von itsmp4.
 
 ## Auf einen Blick
-- Name: Livio Krummenacher, Videograf
-- Portfolio: itsmp4
+- Name: itsmp4, Videografie
 - Fokus: Events, Musik und eigene Projekte
 - Arbeitsweise: Kamera, Schnitt und Farbkorrektur selbst
 - Basis: Luzern, Zentralschweiz
@@ -16,10 +15,11 @@
 - [Startseite](https://itsmp4.ch/)
 - [Selected Work](https://itsmp4.ch/referenzen)
 - [Eventvideos & Aftermovies](https://itsmp4.ch/eventvideo-luzern)
-- [Über mich – Livio Krummenacher](https://itsmp4.ch/ueber-mich)
 - [Kontakt](https://itsmp4.ch/kontakt)
 
 ## Selected Work
+- [Human Motion Collective](https://itsmp4.ch/referenzen#human-motion-collective): Event, November 2026, Bar59, Luzern. House of Motion 001 in der Bar59 in Luzern.
+- [Stadtrausch](https://itsmp4.ch/referenzen#stadtrausch): Event, November 2026. Eine Clubnacht mit Stadtrausch.
 - [Timeless Tunes × Frizzli](https://itsmp4.ch/referenzen#timeless-tunes-frizzli): Event, Oktober 2026. Noch ein Abend mit Timeless Tunes.
 - [Orofani](https://itsmp4.ch/referenzen#orofanie): Event, August 2026, Vierwaldstättersee, Luzern. Fashion Show auf einem Schiff.
 - [Timeless Tunes](https://itsmp4.ch/referenzen#timeless-tunes): Event, September 2026. DJs, Nebel und ein voller Dancefloor.
