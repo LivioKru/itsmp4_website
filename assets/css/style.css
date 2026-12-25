@@ -390,9 +390,6 @@ body.is-leaving .curtain { transform: scaleY(1); transform-origin: top; transiti
 .foot-cols a { width: fit-content; transition: opacity 0.25s; }
 .foot-cols a:hover { opacity: 0.65; }
 .foot-label { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(242, 244, 243, 0.55); margin-bottom: 4px; }
-.foot-up { align-items: flex-end; justify-content: flex-start; }
-.foot-up button { font-weight: 600; transition: opacity 0.25s; }
-.foot-up button:hover { opacity: 0.65; }
 
 .foot-legal {
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
@@ -405,7 +402,6 @@ body.is-leaving .curtain { transform: scaleY(1); transform-origin: top; transiti
 
 @media (max-width: 900px) {
   .foot-cols { grid-template-columns: 1fr 1fr; }
-  .foot-up { align-items: flex-start; }
 }
 
 /* --------------------------------------------------------------------------

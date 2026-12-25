@@ -31,7 +31,7 @@ Bereiche zwischen `<!-- build:… -->` und `<!-- /build:… -->` nicht von Hand
 | `index.html` | Startseite: Hintergrundvideo mit Logo, «Play the work» und «Work» scrollen zum Mosaik mit allen Filmen direkt darunter (Anordnung rechnet der Build selbst, Vorschau beim Überfahren, Pop-up beim Klick) |
 | `referenzen.html` | leitet auf die Filme der Startseite weiter (`/#work`), eine eigene Work-Seite gibt es nicht mehr |
 | `eventvideo-luzern.html` | Leistungsseite Eventvideos & Aftermovies – Orofani läuft dort als Hauptfilm (`feature` in `PAGES`) |
-| `videograf-luzern.html`, `videograf-zuerich.html` | Seiten für die Suche nach «Videograf Luzern» und «Videograf Zürich», mit Film und Fragen. Fragen in `<dl class="faq">` landen beim Build automatisch in Schema.org und `llms.txt` |
+| `videograf-luzern.html` | Seite für die Suche nach «Videograf Luzern», mit Film und Fragen. Fragen in `<dl class="faq">` landen beim Build automatisch in Schema.org und `llms.txt` |
 | `ueber-mich.html` | leitet auf die Startseite weiter (About gibt es nicht mehr) |
 | `kontakt.html` | CONTACT – «Let’s connect.», E-Mail und Instagram |
 | `impressum.html`, `datenschutz.html` | automatisch erzeugt – **Adresse in `LEGAL` (tools/build.mjs) ausfüllen** |

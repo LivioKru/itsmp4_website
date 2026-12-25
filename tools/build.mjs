@@ -36,11 +36,10 @@ const SITE = {
   city: "Luzern",
   region: "LU",
   description:
-    "itsmp4 ist ein Videograf aus Luzern. Eventvideos, Aftermovies und Musikfilme in Luzern, Zürich und der ganzen Schweiz.",
+    "itsmp4 ist ein Videograf aus Luzern. Eventvideos, Aftermovies und Musikfilme in Luzern, der Zentralschweiz und der ganzen Schweiz.",
   // Einsatzgebiet, für Google und KI-Suchen
   areas: [
     { "@type": "City", name: "Luzern" },
-    { "@type": "City", name: "Zürich" },
     { "@type": "AdministrativeArea", name: "Zentralschweiz" },
     { "@type": "Country", name: "Schweiz" },
   ],
@@ -78,7 +77,7 @@ const PAGES = [
     type: "WebPage",
     title: "Videograf Schweiz für Events und Musik | itsmp4, Luzern",
     description:
-      "Videograf aus Luzern: Eventvideos, Aftermovies und Musikfilme in Luzern, Zürich und der ganzen Schweiz. Alle Filme direkt auf der Startseite.",
+      "Videograf aus Luzern: Eventvideos, Aftermovies und Musikfilme in Luzern, der Zentralschweiz und der ganzen Schweiz. Alle Filme direkt auf der Startseite.",
     preload: "assets/img/startseite-reel.jpg",
   },
   {
@@ -87,14 +86,14 @@ const PAGES = [
     key: "events",
     type: "WebPage",
     crumb: "Eventvideos & Aftermovies",
-    title: "Eventvideo & Aftermovie in Luzern und Zürich | itsmp4",
+    title: "Eventvideo & Aftermovie in Luzern | itsmp4",
     description:
-      "Eventvideos und Aftermovies von Partys, Clubnächten und Shows in Luzern, Zürich und der Schweiz. Quer oder im Hochformat für Instagram und TikTok.",
+      "Eventvideos und Aftermovies von Partys, Clubnächten und Shows in Luzern, der Zentralschweiz und der ganzen Schweiz. Quer oder im Hochformat für Instagram und TikTok.",
     image: "assets/img/orofanie.jpg",
     ogVideo: "assets/video/orofanie.mp4",
     feature: "orofanie", // Film, der auf der Seite gross läuft
     more: ["human-motion-collective", "stadtrausch", "timeless-tunes-frizzli", "timeless-tunes"], // weitere Filme darunter
-    service: { name: "Eventvideos & Aftermovies", area: ["Luzern", "Zürich", "Zentralschweiz", "Schweiz"] },
+    service: { name: "Eventvideos & Aftermovies", area: ["Luzern", "Zentralschweiz", "Schweiz"] },
   },
   {
     file: "videograf-luzern.html",
@@ -110,21 +109,6 @@ const PAGES = [
     feature: "human-motion-collective",
     more: ["orofanie", "timeless-tunes-frizzli", "stadtrausch", "timeless-tunes"],
     service: { name: "Videograf in Luzern", area: ["Luzern", "Zentralschweiz"] },
-  },
-  {
-    file: "videograf-zuerich.html",
-    url: "/videograf-zuerich",
-    key: "zuerich",
-    type: "WebPage",
-    crumb: "Videograf Zürich",
-    title: "Videograf Zürich | Aftermovies, DJ-Sets, Musik | itsmp4",
-    description:
-      "Videograf für Zürich: Aftermovies, DJ-Sets und Musikfilme, quer oder im Hochformat für Instagram und TikTok. Aus Luzern, in unter einer Stunde in Zürich.",
-    image: "assets/img/maison82-collective.jpg",
-    ogVideo: "assets/video/maison82-collective.mp4",
-    feature: "maison82-collective",
-    more: ["timeless-tunes", "human-motion-collective", "stadtrausch", "arcteryx"],
-    service: { name: "Videograf in Zürich", area: ["Zürich", "Schweiz"] },
   },
   {
     file: "kontakt.html",
@@ -149,7 +133,7 @@ const PAGES = [
 ];
 
 // Nur im Footer (Hauptnavigation bleibt bei zwei Punkten)
-const FOOT_LINKS = [["eventvideo-luzern", "Eventvideos"], ["videograf-luzern", "Videograf Luzern"], ["videograf-zuerich", "Videograf Zürich"]];
+const FOOT_LINKS = [["eventvideo-luzern", "Eventvideos"], ["videograf-luzern", "Videograf Luzern"]];
 
 const NAV = [
   ["#work", "Work", "work"],
@@ -373,9 +357,6 @@ ${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${href[0] =
           <span class="foot-label">Social</span>
           <a href="${SITE.instagram}" target="_blank" rel="noopener">${SITE.instagramHandle} ↗</a>
           <a href="mailto:${SITE.mail}">${SITE.mail}</a>
-        </div>
-        <div class="foot-up">
-          <button data-top>Nach oben ↑</button>
         </div>
       </div>
     </div>
@@ -721,7 +702,7 @@ write(
 - Name: ${SITE.name}
 - Was: Videograf für Events, Clubnächte, Shows und Musik
 - Basis: ${SITE.city}, Schweiz
-- Einsatzgebiet: Luzern, Zürich, Zentralschweiz und die ganze Schweiz
+- Einsatzgebiet: Luzern, Zentralschweiz und die ganze Schweiz
 - Angebot: ${SITE.services.join(", ")}
 - Formate: Querformat 16:9 und Hochformat 9:16 für Instagram und TikTok
 - Anfragen: ${SITE.mail} · Instagram ${SITE.instagramHandle} (${SITE.instagram})

@@ -26,8 +26,6 @@
     });
   });
 
-  document.querySelector("[data-top]")?.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
-
   /* ---------- Adressen ohne «.html» ---------- */
   // Alte Adressen (z.B. /kontakt.html) funktionieren weiter, in der Adresszeile steht aber die kurze Form
   if (location.protocol !== "file:" && /\.html$/.test(location.pathname)) {
