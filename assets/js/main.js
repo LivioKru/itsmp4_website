@@ -8,7 +8,7 @@
   document.body.insertAdjacentHTML(
     "beforeend",
     `<div class="curtain" aria-hidden="true"></div>
-     <div class="curtain-card" aria-hidden="true"><img src="${base}assets/img/sd-card.webp" alt="" width="463" height="609"></div>
+     <div class="curtain-card" aria-hidden="true"><canvas></canvas></div>
      <div class="grain" aria-hidden="true"></div>`
   );
 
@@ -61,18 +61,58 @@
   });
 
   /* ---------- Seitenübergang ---------- */
-  // Roter Vorhang mit SD-Karte: Karte dreht sich einmal, dann geht der Vorhang auf
-  const SPIN = reduceMotion ? 0 : 420;
-  const card = document.querySelector(".curtain-card img");
-  const spin = () => {
-    card.classList.remove("spin");
-    void card.offsetWidth; // Animation neu starten
-    card.classList.add("spin");
+  // Roter Vorhang mit SD-Karte. Das 3D-Modell ist in 36 Winkeln gerendert (6 x 6 Bilder in einer Datei).
+  // Verlassen: Karte fällt herein und dreht auf die Goldseite. Ankommen: dreht nach vorne und rutscht nach unten weg.
+  const card = document.querySelector(".curtain-card");
+  const canvas = card.querySelector("canvas");
+  const sheet = new Image();
+  const COLS = 6, FRAMES = 36, BACK = FRAMES / 2;
+  const outQuint = (t) => 1 - (1 - t) ** 5;
+  const inOutCubic = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+  const draw = (n) => {
+    const w = sheet.naturalWidth / COLS, h = sheet.naturalHeight / COLS, i = Math.round(n) % FRAMES;
+    if (canvas.width !== w) { canvas.width = w; canvas.height = h; }
+    const c = canvas.getContext("2d");
+    c.clearRect(0, 0, w, h);
+    c.drawImage(sheet, (i % COLS) * w, Math.floor(i / COLS) * h, w, h, 0, 0, w, h);
   };
-  spin();
-  setTimeout(() => document.body.classList.add("is-ready"), SPIN);
+  let run = 0;
+  const turn = (from, to, ms, ease) => {
+    const id = ++run, start = performance.now();
+    draw(from);
+    const step = (now) => {
+      if (id !== run) return;
+      const t = Math.min(1, Math.max(0, (now - start) / ms));
+      draw(from + (to - from) * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  sheet.src = base + "assets/img/sd-karte-3d.webp";
+  // Lädt die Karte zu langsam, geht der Vorhang ohne sie auf
+  const cardReady = reduceMotion ? Promise.resolve(false) : Promise.race([sheet.decode().then(() => true, () => false), wait(700).then(() => false)]);
+
+  (async () => {
+    let inside = false;
+    try { inside = !!sessionStorage.getItem("karte"); sessionStorage.removeItem("karte"); } catch {}
+    if (await cardReady) {
+      card.style.opacity = 1;
+      const ms = inside ? 420 : 660;
+      turn(inside ? BACK : 0, FRAMES, ms, inOutCubic);
+      await wait(ms - 130); // Das Einstecken beginnt, während die Drehung ausläuft
+      card.animate([{ transform: "none" }, { transform: "translateY(calc(50vh + 60%))" }], { duration: 380, easing: "cubic-bezier(0.55, 0, 0.8, 0.45)" })
+        .finished.catch(() => {}).then(() => { if (!document.body.classList.contains("is-leaving")) card.style.opacity = 0; });
+      await wait(90);
+    }
+    document.body.classList.add("is-ready");
+  })();
+
   addEventListener("pageshow", (e) => {
-    if (e.persisted) document.body.classList.remove("is-leaving");
+    if (!e.persisted) return;
+    document.body.classList.remove("is-leaving");
+    run++;
+    card.style.opacity = 0;
   });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a");
@@ -86,8 +126,16 @@
     e.preventDefault();
     document.body.classList.remove("menu-open");
     document.body.classList.add("is-leaving");
-    setTimeout(spin, 160);
-    setTimeout(() => (location.href = url.href), reduceMotion ? 0 : 520);
+    if (!reduceMotion && sheet.complete && sheet.naturalWidth) {
+      try { sessionStorage.setItem("karte", "1"); } catch {}
+      setTimeout(() => {
+        card.getAnimations().forEach((x) => x.cancel());
+        card.style.opacity = 1;
+        card.animate([{ transform: "translateY(calc(-50vh - 60%))" }, { transform: "none" }], { duration: 400, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+        turn(0, BACK, 440, outQuint);
+      }, 90);
+    }
+    setTimeout(() => (location.href = url.href), reduceMotion ? 0 : 490);
   });
 
   /* ---------- Einblenden beim Scrollen ---------- */

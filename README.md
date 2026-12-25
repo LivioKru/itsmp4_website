@@ -31,11 +31,12 @@ Bereiche zwischen `<!-- build:… -->` und `<!-- /build:… -->` nicht von Hand
 | `index.html` | Startseite: Hintergrundvideo mit Logo, «Play the work» und «Work» scrollen zum Mosaik mit allen Filmen direkt darunter (Anordnung rechnet der Build selbst, Vorschau beim Überfahren, Pop-up beim Klick) |
 | `referenzen.html` | leitet auf die Filme der Startseite weiter (`/#work`), eine eigene Work-Seite gibt es nicht mehr |
 | `eventvideo-luzern.html` | Leistungsseite Eventvideos & Aftermovies – Orofani läuft dort als Hauptfilm (`feature` in `PAGES`) |
+| `videograf-luzern.html`, `videograf-zuerich.html` | Seiten für die Suche nach «Videograf Luzern» und «Videograf Zürich», mit Film und Fragen. Fragen in `<dl class="faq">` landen beim Build automatisch in Schema.org und `llms.txt` |
 | `ueber-mich.html` | leitet auf die Startseite weiter (About gibt es nicht mehr) |
 | `kontakt.html` | CONTACT – «Let’s connect.», E-Mail und Instagram |
 | `impressum.html`, `datenschutz.html` | automatisch erzeugt – **Adresse in `LEGAL` (tools/build.mjs) ausfüllen** |
 | `404.html` | Fehlerseite |
-| `videograf-luzern.html`, `musikvideo-luzern.html` usw. | alte Leistungsseiten – leiten nur noch weiter (`REDIRECTS` in `tools/build.mjs`) |
+| `imagefilm-luzern.html`, `musikvideo-luzern.html` usw. | alte Leistungsseiten – leiten nur noch weiter (`REDIRECTS` in `tools/build.mjs`) |
 | `projekte/<name>.html` | alte Projektseiten – leiten auf `/#<name>` weiter und öffnen dort den Film |
 
 Die Adressen `referenzen.html`, `ueber-mich.html` und `kontakt.html` bleiben bewusst gleich,
@@ -79,3 +80,8 @@ avconvert -s input.mov -o assets/video/name.mp4 -p Preset1920x1080
 1. **Google Search Console**: `https://itsmp4.ch/sitemap.xml` neu einreichen, damit die alten Leistungsseiten schneller durch die neuen Seiten ersetzt werden
 2. **Bing Webmaster Tools**: ebenfalls Sitemap einreichen
 3. **Instagram-Bio** auf die Website verlinken
+
+## SD-Karte im Seitenübergang
+
+`assets/img/sd-karte-3d.webp` enthält 36 gerenderte Winkel (6 × 6) der Karte, `main.js` spielt sie ab.
+Das Blender-Modell und die Skripte dazu liegen ausserhalb der Website im Ordner `sd-karte-3d`.

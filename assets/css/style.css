@@ -173,6 +173,13 @@ body:not(.home) .site-header {
 /* --------------------------------------------------------------------------
    Seitenübergang
    -------------------------------------------------------------------------- */
+/* Deckt die Seite ab, bis main.js den Vorhang einsetzt (öffnet nach 3 s auch ohne main.js) */
+.js body:not(.is-ready)::before {
+  content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+  background: var(--wine);
+  animation: cover-off 0s 3s forwards;
+}
+@keyframes cover-off { to { visibility: hidden; } }
 .curtain {
   position: fixed; inset: 0; z-index: 100; pointer-events: none;
   background: var(--wine);
@@ -186,15 +193,11 @@ body.is-leaving .curtain { transform: scaleY(1); transform-origin: top; transiti
   position: fixed; left: 50%; top: 50%;
   translate: -50% -50%;
   z-index: 101; pointer-events: none;
-  width: clamp(90px, 12vmin, 140px);
-  perspective: 800px;
-  transition: opacity 0.2s;
+  opacity: 0;
+  width: clamp(170px, 27vmin, 280px);
+  will-change: transform;
 }
-.curtain-card img { filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.45)); }
-.curtain-card img.spin { animation: spin 0.42s cubic-bezier(0.45, 0, 0.2, 1); }
-@keyframes spin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
-body.is-ready .curtain-card { opacity: 0; }
-body.is-leaving .curtain-card { opacity: 1; transition-delay: 0.14s; }
+.curtain-card canvas { display: block; width: 100%; height: auto; }
 
 /* Nur mit JavaScript ausblenden – ohne JS (oder für Crawler ohne JS) bleibt der Text sichtbar */
 .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.9s var(--ease-out), transform 1.1s var(--ease-out); }
@@ -581,6 +584,20 @@ html.film-open { overflow: hidden; }
 /* Startseite: «Play the work» und «Work» scrollen zu den Filmen */
 @media (prefers-reduced-motion: no-preference) { html:has(body.home) { scroll-behavior: smooth; } }
 
+/* Startseite: kurzer Text unter den Filmen */
+.page.home-about { padding-top: clamp(80px, 10vw, 150px); padding-bottom: 0; }
+.home-lead { margin: 0 0 24px; max-width: 20ch; font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.2vw, 64px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; }
+.home-about p { margin: 0; max-width: 52ch; font-size: clamp(18px, 1.4vw, 21px); color: var(--soft); }
+.home-about .inline-link, .faq .inline-link { color: var(--paper); }
+
+/* Fragen und Antworten */
+.faq-block { margin-top: clamp(80px, 9vw, 130px); }
+.faq-title { margin: 0 0 clamp(28px, 3vw, 44px); font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.025em; }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(24px, 5vw, 80px); margin: 0; }
+.faq dt { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.2; text-wrap: balance; }
+.faq dd { margin: 10px 0 0; max-width: 52ch; color: var(--soft); font-size: 17px; }
+@media (max-width: 700px) { .faq { grid-template-columns: 1fr; } }
+
 /* Leistungsseite: Film gross, darunter Text und weitere Eventfilme */
 .feature-film { margin: clamp(48px, 6vw, 90px) 0 0; }
 .ff-frame { aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; }
@@ -631,7 +648,7 @@ html.film-open { overflow: hidden; }
 .legal a, .foot-legal a { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .curtain-card img.spin { animation: none; }
+  .grain { animation: none; }
   .js .reveal { opacity: 1; transform: none; }
   * { transition-duration: 0.01s !important; }
 }

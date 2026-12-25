@@ -36,7 +36,15 @@ const SITE = {
   city: "Luzern",
   region: "LU",
   description:
-    "Filme aus Luzern: Eventvideos, Aftermovies, Musik und eigene Projekte von itsmp4.",
+    "itsmp4 ist ein Videograf aus Luzern. Eventvideos, Aftermovies und Musikfilme in Luzern, Zürich und der ganzen Schweiz.",
+  // Einsatzgebiet, für Google und KI-Suchen
+  areas: [
+    { "@type": "City", name: "Luzern" },
+    { "@type": "City", name: "Zürich" },
+    { "@type": "AdministrativeArea", name: "Zentralschweiz" },
+    { "@type": "Country", name: "Schweiz" },
+  ],
+  services: ["Eventvideo", "Aftermovie", "Musikfilm", "Social-Media-Video im Hochformat", "Schnitt und Color Grading"],
 };
 
 /* --------------------------------------------------------------------------
@@ -47,7 +55,6 @@ const SITE = {
    -------------------------------------------------------------------------- */
 const REDIRECTS = {
   "ueber-mich.html": "/",
-  "videograf-luzern.html": "/",
   "referenzen.html": "/#work",
   "imagefilm-luzern.html": "/#work",
   "social-media-video-luzern.html": "/#work",
@@ -69,9 +76,9 @@ const PAGES = [
     url: "/",
     key: "home",
     type: "WebPage",
-    title: "itsmp4 | Videograf aus Luzern für Events und Musik",
+    title: "Videograf Schweiz für Events und Musik | itsmp4, Luzern",
     description:
-      "Eventvideos, Aftermovies, Musik und eigene Projekte: Filme von itsmp4 aus Luzern und der Zentralschweiz.",
+      "Videograf aus Luzern: Eventvideos, Aftermovies und Musikfilme in Luzern, Zürich und der ganzen Schweiz. Alle Filme direkt auf der Startseite.",
     preload: "assets/img/startseite-reel.jpg",
   },
   {
@@ -80,12 +87,44 @@ const PAGES = [
     key: "events",
     type: "WebPage",
     crumb: "Eventvideos & Aftermovies",
-    title: "Eventvideos & Aftermovies in Luzern | itsmp4",
+    title: "Eventvideo & Aftermovie in Luzern und Zürich | itsmp4",
     description:
-      "Eventvideos und Aftermovies aus Luzern und der Zentralschweiz: itsmp4 filmt Partys, Clubnächte und Shows, quer oder im Hochformat für Instagram und TikTok.",
+      "Eventvideos und Aftermovies von Partys, Clubnächten und Shows in Luzern, Zürich und der Schweiz. Quer oder im Hochformat für Instagram und TikTok.",
     image: "assets/img/orofanie.jpg",
     ogVideo: "assets/video/orofanie.mp4",
     feature: "orofanie", // Film, der auf der Seite gross läuft
+    more: ["human-motion-collective", "stadtrausch", "timeless-tunes-frizzli", "timeless-tunes"], // weitere Filme darunter
+    service: { name: "Eventvideos & Aftermovies", area: ["Luzern", "Zürich", "Zentralschweiz", "Schweiz"] },
+  },
+  {
+    file: "videograf-luzern.html",
+    url: "/videograf-luzern",
+    key: "luzern",
+    type: "WebPage",
+    crumb: "Videograf Luzern",
+    title: "Videograf Luzern | Events, Clubnächte, Musik | itsmp4",
+    description:
+      "Videograf in Luzern für Events, Clubnächte, Shows und Musik. Gefilmt in der Bar59 und auf dem Vierwaldstättersee. Filme ansehen und direkt anfragen.",
+    image: "assets/img/human-motion-collective.jpg",
+    ogVideo: "assets/video/human-motion-collective.mp4",
+    feature: "human-motion-collective",
+    more: ["orofanie", "timeless-tunes-frizzli", "stadtrausch", "timeless-tunes"],
+    service: { name: "Videograf in Luzern", area: ["Luzern", "Zentralschweiz"] },
+  },
+  {
+    file: "videograf-zuerich.html",
+    url: "/videograf-zuerich",
+    key: "zuerich",
+    type: "WebPage",
+    crumb: "Videograf Zürich",
+    title: "Videograf Zürich | Aftermovies, DJ-Sets, Musik | itsmp4",
+    description:
+      "Videograf für Zürich: Aftermovies, DJ-Sets und Musikfilme, quer oder im Hochformat für Instagram und TikTok. Aus Luzern, in unter einer Stunde in Zürich.",
+    image: "assets/img/maison82-collective.jpg",
+    ogVideo: "assets/video/maison82-collective.mp4",
+    feature: "maison82-collective",
+    more: ["timeless-tunes", "human-motion-collective", "stadtrausch", "arcteryx"],
+    service: { name: "Videograf in Zürich", area: ["Zürich", "Schweiz"] },
   },
   {
     file: "kontakt.html",
@@ -93,9 +132,9 @@ const PAGES = [
     key: "contact",
     type: "ContactPage",
     crumb: "Kontakt",
-    title: "Kontakt | itsmp4 Luzern",
+    title: "Videograf anfragen | Kontakt itsmp4, Luzern",
     description:
-      "Schreib itsmp4 aus Luzern: hello@itsmp4.ch oder @itsmp4.ch auf Instagram.",
+      "Videograf für dein Event oder deine Musik anfragen: hello@itsmp4.ch oder @itsmp4.ch auf Instagram. Aus Luzern, unterwegs in der ganzen Schweiz.",
   },
   {
     file: "404.html",
@@ -110,7 +149,7 @@ const PAGES = [
 ];
 
 // Nur im Footer (Hauptnavigation bleibt bei zwei Punkten)
-const FOOT_LINKS = [["eventvideo-luzern", "Eventvideos"]];
+const FOOT_LINKS = [["eventvideo-luzern", "Eventvideos"], ["videograf-luzern", "Videograf Luzern"], ["videograf-zuerich", "Videograf Zürich"]];
 
 const NAV = [
   ["#work", "Work", "work"],
@@ -176,7 +215,7 @@ const ID = {
 };
 
 const brand = {
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   "@id": ID.brand,
   name: SITE.name,
   description: SITE.description,
@@ -185,6 +224,10 @@ const brand = {
   url: pageUrl("/"),
   email: SITE.mail,
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: "CH" },
+  areaServed: SITE.areas,
+  knowsAbout: ["Videografie", ...SITE.services],
+  knowsLanguage: ["de-CH", "de"],
+  makesOffer: SITE.services.map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   sameAs: [SITE.instagram],
 };
 
@@ -281,6 +324,7 @@ function head(page, pre, extraLd = []) {
   <link rel="apple-touch-icon" href="${pre}apple-touch-icon.png">
   <link rel="preload" href="${pre}assets/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${pre}assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${pre}assets/img/sd-karte-3d.webp" as="image">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="${pre}assets/css/style.css">${page.preload ? `
   <link rel="preload" as="image" href="${pre}${page.preload}" fetchpriority="high">` : ""}
@@ -345,7 +389,7 @@ ${[...NAV, ...FOOT_LINKS].map(([href, label]) => `          <a href="${href[0] =
 /* --------------------------------------------------------------------------
    Projekte in der Work-Liste
    -------------------------------------------------------------------------- */
-const altOf = (p) => `${p.title}, ${kindOf(p)} von ${SITE.name}`;
+const altOf = (p) => `${p.title}, ${kindOf(p)}${p.location ? ` (${p.location})` : ""} von ${SITE.name}`;
 
 // Raster: Standbild + stummer Vorschau-Loop (läuft beim Überfahren), Klick öffnet den Film im Pop-up
 function workItem(p, tile = "") {
@@ -525,29 +569,41 @@ Object.entries(REDIRECTS).forEach(([from, to]) => write(from, redirectPage(to)))
 write("impressum.html", legalPage("impressum"));
 write("datenschutz.html", legalPage("datenschutz"));
 
+// Fragen aus <dl class="faq"> lesen
+const plain = (s) => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+const faqOf = (html) => [...html.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)].map((m) => [plain(m[1]), plain(m[2])]);
+const FAQ = [];
+
 // 2) Handgeschriebene Seiten
 for (const page of PAGES) {
   let html = read(page.file);
   const extra = [];
-  if (page.key === "events") {
+  if (page.service) {
     const film = REAL.find((p) => p.slug === page.feature);
     extra.push(
       {
         "@type": "Service",
         "@id": pageUrl(page.url) + "#service",
-        name: "Eventvideos & Aftermovies",
-        serviceType: ["Eventvideo", "Aftermovie", "Videoproduktion"],
+        name: page.service.name,
+        serviceType: SITE.services,
         description: page.description,
         provider: { "@id": ID.brand },
-        areaServed: [
-          { "@type": "City", name: "Luzern" },
-          { "@type": "AdministrativeArea", name: "Zentralschweiz" },
-        ],
+        areaServed: SITE.areas.filter((x) => page.service.area.includes(x.name)),
         url: pageUrl(page.url),
       },
       // Der Film läuft hier als Hauptinhalt -> Google kann ihn dieser Seite zuordnen
       { ...videoObject(film), "@id": pageUrl(page.url) + "#video", url: pageUrl(page.url) }
     );
+  }
+  // Fragen und Antworten stehen sichtbar auf der Seite, hier werden sie zusätzlich ausgezeichnet
+  const faq = faqOf(html);
+  if (faq.length) {
+    extra.push({
+      "@type": "FAQPage",
+      "@id": pageUrl(page.url) + "#faq",
+      mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    });
+    FAQ.push(...faq);
   }
   if (page.key === "home") {
     extra.push({
@@ -563,10 +619,7 @@ for (const page of PAGES) {
   html = inject(html, "header", header(page.key, pre), page.file);
   if (html.includes("<!-- build:footer -->")) html = inject(html, "footer", footer(pre), page.file);
 
-  if (page.key === "events") {
-    const others = REAL.filter((p) => p.category === "Event" && p.slug !== page.feature);
-    html = inject(html, "grid", others.map(eventItem).join("\n"), page.file);
-  }
+  if (page.more) html = inject(html, "grid", page.more.map((s) => eventItem(REAL.find((p) => p.slug === s))).join("\n"), page.file);
   if (page.key === "home") {
     const cats = ["Alle", ...new Set(PROJECTS.map((p) => p.category))];
     html = inject(html, "filters", cats.map((c, i) => `      <button aria-pressed="${i === 0}" data-cat="${esc(c)}">${esc(c)}</button>`).join("\n"), page.file);
@@ -625,17 +678,32 @@ Disallow: /projekt.html
 # KI-Suchmaschinen (ChatGPT, Claude, Perplexity, Google Gemini) dürfen die Seite lesen
 User-agent: GPTBot
 Allow: /
+
 User-agent: OAI-SearchBot
 Allow: /
+
 User-agent: ChatGPT-User
 Allow: /
+
 User-agent: ClaudeBot
 Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: Claude-SearchBot
 Allow: /
+
 User-agent: PerplexityBot
 Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
 User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: ${SITE.url}/sitemap.xml
@@ -645,24 +713,26 @@ Sitemap: ${SITE.url}/sitemap.xml
 // 5) llms.txt – kompakte Zusammenfassung für KI-Assistenten
 write(
   "llms.txt",
-  `# itsmp4 | Filmportfolio
+  `# itsmp4 | Videograf aus Luzern, Schweiz
 
 > ${SITE.description}
 
 ## Auf einen Blick
-- Name: ${SITE.name}, Videografie
-- Fokus: Events, Musik und eigene Projekte
-- Arbeitsweise: Kamera, Schnitt und Farbkorrektur selbst
-- Basis: ${SITE.city}, Zentralschweiz
-- Kontakt: ${SITE.mail} · Instagram ${SITE.instagramHandle} (${SITE.instagram})
+- Name: ${SITE.name}
+- Was: Videograf für Events, Clubnächte, Shows und Musik
+- Basis: ${SITE.city}, Schweiz
+- Einsatzgebiet: Luzern, Zürich, Zentralschweiz und die ganze Schweiz
+- Angebot: ${SITE.services.join(", ")}
+- Formate: Querformat 16:9 und Hochformat 9:16 für Instagram und TikTok
+- Anfragen: ${SITE.mail} · Instagram ${SITE.instagramHandle} (${SITE.instagram})
 - Website: ${SITE.url}/
-- Angebot: Eventvideos und Aftermovies in ${SITE.city} und der Zentralschweiz (${pageUrl("/eventvideo-luzern")})
 
 ## Seiten
-- [Startseite](${SITE.url}/)
-- [Selected Work](${pageUrl("/#work")})
-- [Eventvideos & Aftermovies](${pageUrl("/eventvideo-luzern")})
-- [Kontakt](${pageUrl("/kontakt")})
+- [Startseite mit allen Filmen](${SITE.url}/)
+${PAGES.filter((p) => p.crumb).map((p) => `- [${p.crumb}](${pageUrl(p.url)}): ${p.description}`).join("\n")}
+
+## Fragen und Antworten
+${FAQ.map(([q, a]) => `### ${q}\n${a}`).join("\n\n")}
 
 ## Selected Work
 ${REAL.map((p) => `- [${p.title}](${pageUrl(projectUrl(p))}): ${p.category}, ${monthYear(p.date)}${p.location ? `, ${p.location}` : ""}. ${p.subtitle}`).join("\n")}
