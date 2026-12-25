@@ -88,7 +88,7 @@ const PAGES = [
     crumb: "Eventvideos & Aftermovies",
     title: "Eventvideo & Aftermovie in Luzern | itsmp4",
     description:
-      "Eventvideos und Aftermovies von Partys, Clubnächten und Shows in Luzern, der Zentralschweiz und der ganzen Schweiz. Quer oder im Hochformat für Instagram und TikTok.",
+      "Eventvideos und Aftermovies von Partys, Clubnächten und Shows in Luzern, der Zentralschweiz und der ganzen Schweiz.",
     image: "assets/img/orofanie.jpg",
     ogVideo: "assets/video/orofanie.mp4",
     feature: "orofanie", // Film, der auf der Seite gross läuft
