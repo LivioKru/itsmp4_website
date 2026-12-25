@@ -194,7 +194,7 @@ body.is-leaving .curtain { transform: scaleY(1); transform-origin: top; transiti
   translate: -50% -50%;
   z-index: 101; pointer-events: none;
   opacity: 0;
-  width: clamp(170px, 27vmin, 280px);
+  width: clamp(92px, 12.3vmin, 143px); /* Karte selbst 90–140 px, dazu ein kleiner Rand im Bild */
   will-change: transform;
 }
 .curtain-card canvas { display: block; width: 100%; height: auto; }
